@@ -27,13 +27,13 @@ header{display:flex;justify-content:space-between;align-items:flex-end;margin-bo
 .stat .num{font-family:Space Grotesk,sans-serif;font-size:24px;font-weight:600}.stat .lbl{font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
 .tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
 .tab{background:var(--panel);border:1px solid var(--line);color:var(--text-dim);padding:7px 10px 7px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-weight:500;display:flex;align-items:center;gap:7px;transition:.15s}
-.tab .dot{width:8px;height:8px;border-radius:50%}.tab.active{color:var(--text);border-color:var(--tab-color,var(--all));background:var(--panel-2);box-shadow:0 0 0 1px var(--tab-color,var(--all)) inset}.tab:hover{color:var(--text)}
+.tab .dot{width:8px;height:8px;border-radius:50%}.tab.active{color:var(--text);border-color:var(--tab-color,var(--all));background:var(--panel-2);box-shadow:0 0 0 1px var(--tab-color,var(--all)) inset}.tab:hover{color:var(--text)}.tab[draggable=true]{cursor:grab}.tab.dragging{opacity:.45}.tab.drag-over{box-shadow:0 0 0 2px var(--tab-color,var(--all)) inset}
 .tab-edit{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:none;cursor:pointer;background:transparent;color:var(--text-dim);padding:0;margin-left:2px}
 .tab-edit:hover{background:rgba(255,255,255,.1);color:var(--text)}
 .add-cat{background:transparent;border:1px dashed var(--line);color:var(--text-dim);padding:7px 12px;border-radius:999px;font-size:13px;cursor:pointer}.add-cat:hover{color:var(--text);border-color:var(--text-dim)}
 .grid-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px 20px;overflow-x:auto}
 .heatmap-scroll{display:flex;gap:10px}.daylabels{display:grid;grid-template-rows:14px repeat(7,13px);gap:3px;margin-top:0;font-size:10px;color:var(--text-dim);font-family:JetBrains Mono,monospace}.daylabels div{height:13px;line-height:13px}
-.months-and-grid{flex:1}.monthlabels{display:grid;grid-auto-flow:column;font-size:11px;color:var(--text-dim);height:14px;margin-bottom:3px;font-family:JetBrains Mono,monospace}
+.months-and-grid{flex:1}.monthlabels{display:grid;grid-auto-flow:column;column-gap:3px;font-size:11px;color:var(--text-dim);height:14px;margin-bottom:3px;font-family:JetBrains Mono,monospace}
 .cells{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,13px);gap:3px}
 .cell{width:13px;height:13px;border-radius:3px;background:var(--panel-2);cursor:pointer;transition:transform .1s;position:relative}.cell:hover{transform:scale(1.35);z-index:5}
 .cell.today{box-shadow:0 0 0 1.8px #fff,0 0 10px rgba(255,255,255,.9),0 0 18px rgba(255,255,255,.35);z-index:4}
@@ -50,7 +50,7 @@ header{display:flex;justify-content:space-between;align-items:flex-end;margin-bo
 .newcat-row{display:flex;gap:8px;margin-bottom:14px}.newcat-row input{flex:1;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:8px 10px;font-size:13px}
 .swatch-row{display:flex;gap:6px;margin-bottom:14px}.swatch{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent}.swatch.sel{border-color:#fff}
 .catlist{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;max-height:260px;overflow-y:auto}.catlist .row{display:flex;align-items:center;gap:8px;font-size:13px;background:var(--panel-2);padding:7px 10px;border-radius:8px}
-.catlist .row .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}.catlist .row .catlabel{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.catlist .row .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}.catlist .row .catlabel{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.catlist .row[draggable=true]{cursor:grab}.drag-handle{color:var(--text-dim);font-family:JetBrains Mono,monospace;letter-spacing:-2px;user-select:none}
 .icon-btn{cursor:pointer;color:var(--text-dim);background:none;border:none;padding:4px;line-height:1;display:inline-flex;align-items:center;justify-content:center;border-radius:6px}.icon-btn:hover{background:rgba(255,255,255,.08);color:var(--text)}.rm:hover{color:var(--workout)}
 .ms-list-card .ms-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.ms-list-card .ms-row:last-child{border-bottom:none}.ms-date{font-family:JetBrains Mono,monospace;color:var(--text-dim);min-width:78px}.ms-label{flex:1}.ms-rm{cursor:pointer;color:var(--text-dim);background:none;border:none;font-size:14px}.ms-rm:hover{color:var(--workout)}.ms-list-card h4{font-family:Space Grotesk,sans-serif;font-size:15px;margin-bottom:10px;font-weight:600}.ms-empty{color:var(--text-dim);font-size:13px}
 .countdown{font-family:JetBrains Mono,monospace;font-size:11px;color:var(--all);white-space:nowrap}
@@ -175,11 +175,13 @@ function valueFor(tab,key){const e=entries[key];if(!e)return 0;if(tab==='all')re
 function maxValueForYear(tab){let max=0;Object.keys(entries).forEach(key=>{if(key.startsWith(String(currentYear)))max=Math.max(max,valueFor(tab,key))});return max}
 function relativeScore(tab,key){const value=valueFor(tab,key),max=maxValueForYear(tab);return value>0&&max>0?Math.round(value/max*100):0}
 function productivityScore(key){
+const totalHours=valueFor('all',key);
+if(totalHours<=0)return 0;
+return Math.max(0,Math.min(100,Math.round(totalHours/13*100)));
+}
+function recoveryScore(key){
 const e=entries[key];if(!e)return 0;
-const totalHours=valueFor('all',key),sleep=Math.max(0,Math.min(100,Number(e.sleep)||0));
-if(totalHours<=0&&sleep<=0)return 0;
-const hoursScore=Math.min(100,totalHours/13*100);
-return Math.max(0,Math.min(100,Math.round((hoursScore+sleep)/2)));
+return Math.max(0,Math.min(100,Math.round(Number(e.sleep)||0)));
 }
 function levelFor(tab,key){
 const value=tab==='all'?productivityScore(key):valueFor(tab,key);if(value<=0)return 0;
@@ -192,23 +194,59 @@ function colorFor(tab){if(tab==='all')return resolveColor('var(--all)');if(tab==
 function hexToRgba(hex,a){const h=hex.replace('#','');return `rgba(${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)},${a})`}
 const EDIT_ICON='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>';
 
+let draggedCatId=null;
+async function moveCategory(dragId,targetId){
+if(!dragId||!targetId||dragId===targetId)return;
+const from=config.categories.findIndex(c=>c.id===dragId),to=config.categories.findIndex(c=>c.id===targetId);
+if(from<0||to<0)return;
+const [moved]=config.categories.splice(from,1);
+config.categories.splice(to,0,moved);
+await saveConfig();render();
+}
+function addCategoryDragHandlers(el,id){
+el.draggable=true;
+el.addEventListener('dragstart',e=>{draggedCatId=id;el.classList.add('dragging');e.dataTransfer.effectAllowed='move'});
+el.addEventListener('dragend',()=>{draggedCatId=null;document.querySelectorAll('.drag-over,.dragging').forEach(x=>x.classList.remove('drag-over','dragging'))});
+el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('drag-over');e.dataTransfer.dropEffect='move'});
+el.addEventListener('dragleave',()=>el.classList.remove('drag-over'));
+el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('drag-over');moveCategory(draggedCatId,id)});
+}
 function renderTabs(){
 const tabs=document.getElementById('tabs');tabs.innerHTML='';
-const items=[{id:'all',name:'All',color:resolveColor('var(--all)')},...activeCategories().map(c=>({id:c.id,name:c.name,color:resolveColor(c.color)})),{id:'sleep',name:'Sleep',color:resolveColor('var(--sleep)')}];
-items.forEach(it=>{const t=document.createElement('div');t.className='tab'+(activeTab===it.id?' active':'');t.style.setProperty('--tab-color',it.color);const cat=config.categories.find(c=>c.id===it.id);t.innerHTML=`<span class="dot" style="background:${it.color}"></span>${it.name}${cat?`<button class="tab-edit" title="Edit category" onclick="event.stopPropagation();openCatEditDirect('${cat.id}')">${EDIT_ICON}</button>`:''}`;t.onclick=()=>{activeTab=it.id;render()};tabs.appendChild(t)});
+const items=[{id:'all',name:'All',color:resolveColor('var(--all)')},...activeCategories().map(c=>({id:c.id,name:c.name,color:resolveColor(c.color)})),{id:'sleep',name:'Recovery',color:resolveColor('var(--sleep)')}];
+items.forEach(it=>{const t=document.createElement('div');t.className='tab'+(activeTab===it.id?' active':'');t.style.setProperty('--tab-color',it.color);const cat=config.categories.find(c=>c.id===it.id);t.innerHTML=`<span class="dot" style="background:${it.color}"></span>${it.name}${cat?`<button class="tab-edit" title="Edit category" onclick="event.stopPropagation();openCatEditDirect('${cat.id}')">${EDIT_ICON}</button>`:''}`;t.onclick=()=>{activeTab=it.id;render()};if(cat)addCategoryDragHandlers(t,cat.id);tabs.appendChild(t)});
 const add=document.createElement('div');add.className='add-cat';add.textContent='+ Category';add.onclick=openCatModal;tabs.appendChild(add);
 }
+function weekAverage(scoreFn,startOffset){
+let sum=0,count=0;const d=new Date();
+for(let i=startOffset;i<startOffset+7;i++){const x=new Date(d);x.setDate(d.getDate()-i);const key=dateKey(x.getFullYear(),x.getMonth(),x.getDate()),score=scoreFn(key);if(score>0){sum+=score;count++}}
+return count?sum/count:0;
+}
+function weekChange(current,previous){
+if(previous<=0)return current>0?null:0;
+return Math.round((current-previous)/previous*100);
+}
+function changeText(change){
+if(change===null)return 'New';
+if(change===0)return '0%';
+return `${change>0?'+':''}${change}%`;
+}
 function renderStats(){
-const todayKey=dateKey(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()),todayScore=productivityScore(todayKey);let streak=0,d=new Date();
-while(productivityScore(dateKey(d.getFullYear(),d.getMonth(),d.getDate()))>0){streak++;d.setDate(d.getDate()-1)}
-let yearTotalHours=0,sleepSum=0,sleepCount=0;Object.keys(entries).forEach(k=>{if(k.startsWith(String(currentYear))){config.categories.forEach(c=>yearTotalHours+=Number(entries[k][c.id])||0);if(entries[k].sleep){sleepSum+=Number(entries[k].sleep);sleepCount++}}});
-document.getElementById('stats').innerHTML=[{num:todayScore+'%',lbl:"Today's score"},{num:streak,lbl:'Day streak'},{num:Math.round(yearTotalHours)+'h',lbl:currentYear+' total hours'},{num:sleepCount?Math.round(sleepSum/sleepCount):'—',lbl:currentYear+' avg sleep'}].map(c=>`<div class="stat"><div class="num">${c.num}</div><div class="lbl">${c.lbl}</div></div>`).join('');
+const now=new Date(),todayKey=dateKey(now.getFullYear(),now.getMonth(),now.getDate());
+const prodNow=weekAverage(productivityScore,0),prodPrev=weekAverage(productivityScore,7);
+const recNow=weekAverage(recoveryScore,0),recPrev=weekAverage(recoveryScore,7);
+document.getElementById('stats').innerHTML=[
+{num:productivityScore(todayKey)+'%',lbl:"Today's productivity"},
+{num:changeText(weekChange(prodNow,prodPrev)),lbl:'Productivity vs last week'},
+{num:recoveryScore(todayKey)+'%',lbl:"Today's recovery"},
+{num:changeText(weekChange(recNow,recPrev)),lbl:'Recovery vs last week'}
+].map(c=>`<div class="stat"><div class="num">${c.num}</div><div class="lbl">${c.lbl}</div></div>`).join('');
 }
 function renderGrid(){
 document.getElementById('dayLabels').innerHTML='<div></div>'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((d,i)=>i%2?`<div>${d}</div>`:'<div></div>').join('');
 const start=new Date(currentYear,0,1),end=new Date(currentYear,11,31),pad=start.getDay(),days=Math.round((end-start)/86400000)+1,weeks=Math.ceil((pad+days)/7),cells=document.getElementById('cells');cells.style.gridTemplateColumns=`repeat(${weeks},13px)`;cells.innerHTML='';
 const color=colorFor(activeTab),todayStr=dateKey(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()),monthStarts=[];
-for(let i=0;i<weeks*7;i++){const cell=document.createElement('div');if(i<pad||i>=pad+days){cell.className='cell empty';cells.appendChild(cell);continue}const dt=new Date(currentYear,0,1+i-pad),key=dateKey(dt.getFullYear(),dt.getMonth(),dt.getDate());if(dt.getDate()===1)monthStarts.push({month:dt.getMonth(),col:Math.floor(i/7)});const lvl=levelFor(activeTab,key);cell.className='cell'+(key===todayStr?' today':'');cell.style.background=lvl?'': 'var(--panel-2)';if(lvl){const opacity=[0,.22,.42,.66,.92][lvl];cell.style.background=hexToRgba(color,opacity);}const e=entries[key];let tip=dt.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});if(e){if(activeTab==='all')tip+=` · ${productivityScore(key)}%`;else if(activeTab==='sleep')tip+=e.sleep?` · ${Math.round(Number(e.sleep))}%`:' · 0%';else tip+=e[activeTab]?` · ${relativeScore(activeTab,key)}%`:' · 0%'}if(milestones[key]){tip+=` ★ ${milestones[key]}`;cell.style.outline=`1.5px solid ${resolveColor('var(--all)')}`;cell.style.outlineOffset='1px'}cell.dataset.tip=tip;cell.onclick=()=>openDayModal(key,dt);cells.appendChild(cell)}
+for(let i=0;i<weeks*7;i++){const cell=document.createElement('div');if(i<pad||i>=pad+days){cell.className='cell empty';cells.appendChild(cell);continue}const dt=new Date(currentYear,0,1+i-pad),key=dateKey(dt.getFullYear(),dt.getMonth(),dt.getDate());if(dt.getDate()===1)monthStarts.push({month:dt.getMonth(),col:Math.floor(i/7)});const lvl=levelFor(activeTab,key);cell.className='cell'+(key===todayStr?' today':'');cell.style.background=lvl?'': 'var(--panel-2)';if(lvl){const opacity=[0,.22,.42,.66,.92][lvl];cell.style.background=hexToRgba(color,opacity);}const e=entries[key];let tip=dt.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});if(e){if(activeTab==='all')tip+=` · ${productivityScore(key)}%`;else if(activeTab==='sleep')tip+=` · Recovery ${Math.round(Number(e.sleep)||0)}`;else tip+=` · ${fmtHM(Number(e[activeTab])||0)}`}if(milestones[key]){tip+=` ★ ${milestones[key]}`;cell.style.outline=`1.5px solid ${resolveColor('var(--all)')}`;cell.style.outlineOffset='1px'}cell.dataset.tip=tip;cell.onclick=()=>openDayModal(key,dt);cells.appendChild(cell)}
 const labels=document.getElementById('monthLabels');labels.style.gridTemplateColumns=`repeat(${weeks},13px)`;const names=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],slots=new Array(weeks).fill('');monthStarts.forEach(m=>slots[m.col]=names[m.month]);labels.innerHTML=slots.map(s=>`<div>${s}</div>`).join('');
 const legend=document.getElementById('legend');let h='Less ';for(let l=0;l<=4;l++){const opacity=[0,.22,.42,.66,.92][l];h+=`<div class="cell" style="background:${l?hexToRgba(color,opacity):'var(--panel-2)'}"></div>`;}legend.innerHTML=h+' More';
 }
@@ -227,7 +265,7 @@ function openDayModal(key,dt){
 selectedDate=key;const e=entries[key]||{},modal=document.getElementById('dayModal'),dateStr=dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
 entryDraft={...e};
 let fields=activeCategories().map(c=>{const val=Number(e[c.id])||0,col=resolveColor(c.color),hh=Math.floor(val),mm=Math.round((val-hh)*60);return `<div class="field"><label><span class="catname"><span class="dot" style="background:${col}"></span>${c.name}</span></label><div class="hm-row"><input class="hour-input" type="number" min="0" max="24" step="1" value="${hh}" id="hh-${c.id}" oninput="updateHM('${c.id}')"><span class="hm-unit">h</span><input class="hour-input" type="number" min="0" max="59" step="1" value="${mm}" id="mm-${c.id}" oninput="updateHM('${c.id}')"><span class="hm-unit">m</span></div></div>`}).join('');
-fields+=`<div class="field"><label><span class="catname"><span class="dot" style="background:${resolveColor('var(--sleep)')}"></span>Sleep score</span><span class="valtext"><input class="hour-input" type="number" min="0" max="100" step="1" value="${Number(e.sleep)||0}" oninput="entryDraft.sleep=Math.max(0,Math.min(100,parseFloat(this.value)||0))"></span></label></div>`;
+fields+=`<div class="field"><label><span class="catname"><span class="dot" style="background:${resolveColor('var(--sleep)')}"></span>Recovery / sleep score</span><span class="valtext"><input class="hour-input" type="number" min="0" max="100" step="1" value="${Number(e.sleep)||0}" oninput="entryDraft.sleep=Math.max(0,Math.min(100,parseFloat(this.value)||0))"></span></label></div>`;
 modal.innerHTML=`<button class="close-x" onclick="closeDayModal()">✕</button><h3>Log this day</h3><div class="mdate">${dateStr}</div>${fields}<div class="modal-actions"><button class="btn" onclick="closeDayModal()">Cancel</button><button class="btn primary" onclick="saveDay()">Save</button></div>`;
 document.getElementById('dayOverlay').classList.add('show');
 }
@@ -237,8 +275,9 @@ async function saveDay(){entries[selectedDate]={...entries[selectedDate],...entr
 let newCatColor=SWATCHES[0];
 function openCatModal(){renderCatModal();catOverlay.classList.add('show')}function closeCatModal(){catOverlay.classList.remove('show')}
 function renderCatModal(){
-const list=allCategories().map(c=>{const col=resolveColor(c.color);return `<div class="row"><span class="dot" style="background:${col}"></span><span class="catlabel">${c.name}${c.archived?' <span style="color:var(--text-dim)">(archived)</span>':''}</span><button class="icon-btn" onclick="openCatEditDirect('${c.id}')">${EDIT_ICON}</button><button class="icon-btn rm" onclick="toggleArchive('${c.id}')">${c.archived?'↩':'▣'}</button></div>`}).join('');
-catModal.innerHTML=`<button class="close-x" onclick="closeCatModal()">✕</button><h3>Categories</h3><div class="mdate">Archive old categories to clean up the tabs. Historical entries remain intact.</div><div class="catlist">${list||'No categories yet.'}</div><div class="newcat-row"><input id="newCatName" placeholder="e.g. Reading" maxlength="20"></div><div class="swatch-row">${SWATCHES.map(s=>`<div class="swatch ${s===newCatColor?'sel':''}" style="background:${s}" onclick="pickSwatch('${s}')"></div>`).join('')}</div><div class="modal-actions"><button class="btn" onclick="closeCatModal()">Close</button><button class="btn primary" onclick="addCat()">Add category</button></div>`;
+const list=allCategories().map(c=>{const col=resolveColor(c.color);return `<div class="row" draggable="true" data-cat-id="${c.id}"><span class="drag-handle" title="Drag to reorder">⋮⋮</span><span class="dot" style="background:${col}"></span><span class="catlabel">${c.name}${c.archived?' <span style="color:var(--text-dim)">(archived)</span>':''}</span><button class="icon-btn" onclick="openCatEditDirect('${c.id}')">${EDIT_ICON}</button><button class="icon-btn rm" onclick="toggleArchive('${c.id}')">${c.archived?'↩':'▣'}</button></div>`}).join('');
+catModal.innerHTML=`<button class="close-x" onclick="closeCatModal()">✕</button><h3>Categories</h3><div class="mdate">Drag categories to reorder them. Archive old categories to clean up the tabs; historical entries remain intact.</div><div class="catlist">${list||'No categories yet.'}</div><div class="newcat-row"><input id="newCatName" placeholder="e.g. Reading" maxlength="20"></div><div class="swatch-row">${SWATCHES.map(s=>`<div class="swatch ${s===newCatColor?'sel':''}" style="background:${s}" onclick="pickSwatch('${s}')"></div>`).join('')}</div><div class="modal-actions"><button class="btn" onclick="closeCatModal()">Close</button><button class="btn primary" onclick="addCat()">Add category</button></div>`;
+document.querySelectorAll('#catModal .catlist .row').forEach(row=>addCategoryDragHandlers(row,row.dataset.catId));
 }
 function pickSwatch(s){newCatColor=s;renderCatModal()}
 async function toggleArchive(id){const c=config.categories.find(x=>x.id===id);if(!c)return;c.archived=!c.archived;if(activeTab===id&&c.archived)activeTab='all';await saveConfig();render();renderCatModal()}
