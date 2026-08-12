@@ -58,6 +58,82 @@ header{display:flex;justify-content:space-between;align-items:flex-end;margin-bo
 #authGate{position:fixed;inset:0;background:radial-gradient(ellipse at top,#161923 0%,var(--bg) 55%);display:flex;align-items:center;justify-content:center;padding:20px;z-index:200}#authGate.hidden{display:none}
 .auth-card{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}.auth-card h2{font-family:Space Grotesk,sans-serif;font-size:24px;margin-bottom:5px}.auth-card p{color:var(--text-dim);font-size:13px;line-height:1.5;margin-bottom:18px}.auth-input{width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px 11px;font-size:13px;margin-bottom:10px;outline:none}.auth-input:focus{border-color:var(--all)}.auth-error{color:var(--workout);font-size:12px;min-height:18px;margin:5px 0 10px}.auth-toggle{margin-top:12px;text-align:center;color:var(--text-dim);font-size:12px;cursor:pointer}.auth-toggle:hover{color:var(--text)}
 #userBar{display:flex;align-items:center;gap:10px;color:var(--text-dim);font-size:11px;font-family:JetBrains Mono,monospace}#userBar button{background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 9px;cursor:pointer;font-size:11px}
+
+.pay-card{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.pay-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.pay-head h4{font-family:Space Grotesk,sans-serif;font-size:15px;font-weight:600}
+.pay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pay-metric{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-width:0}
+.pay-metric .pnum{font-family:Space Grotesk,sans-serif;font-size:19px;font-weight:600}
+.pay-metric .plbl{font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.pay-period{color:var(--text-dim);font:11px JetBrains Mono,monospace;line-height:1.5}
+.pay-nav{display:flex;align-items:center;gap:7px}
+.pay-nav button{background:var(--panel-2);border:1px solid var(--line);color:var(--text);width:30px;height:30px;border-radius:8px;cursor:pointer}
+.pay-nav button:hover{border-color:var(--all);color:var(--all)}
+.pay-change{font-family:JetBrains Mono,monospace;font-size:12px;margin-top:8px}
+.pay-change.up{color:#3ddc97}.pay-change.down{color:#ff5c7a}.pay-change.flat{color:var(--text-dim)}
+.pay-detail{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.pay-detail-row{display:flex;justify-content:space-between;gap:12px;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:11px}
+.pay-detail-row span:first-child{color:var(--text-dim)}
+.cell.payday{overflow:visible}
+.cell.payday::before{content:'$';position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font:600 8px JetBrains Mono,monospace;color:rgba(255,255,255,.38);z-index:3;pointer-events:none}
+.cell.payday.active-payday{box-shadow:0 0 8px rgba(255,159,67,.24),0 0 14px rgba(255,159,67,.12);z-index:6}
+.cell.payday.active-payday::before{color:rgba(255,255,255,.62)}
+.cell.payday:not(.active-payday){box-shadow:none}
+.cell.range-highlight{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.cell.range-highlight.range-start{border-radius:5px 3px 3px 5px}
+.cell.range-highlight.range-end{border-radius:3px 5px 5px 3px}
+
+
+.checkbox-row{display:flex;align-items:center;gap:9px;background:var(--panel-2);border:1px solid var(--line);padding:10px 11px;border-radius:9px;font-size:12px}
+.premium-inline{display:inline-flex;align-items:center;gap:5px;margin-left:auto;color:var(--text-dim);font-size:11px;font-weight:500}
+.premium-inline input{width:14px;height:14px;accent-color:var(--work)}
+.metric-change{font:10px JetBrains Mono,monospace;margin-top:4px}
+.metric-change.up{color:#3ddc97}.metric-change.down{color:#ff5c7a}.metric-change.flat{color:var(--text-dim)}
+.revenue-card{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.revenue-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.revenue-head h4{font-family:Space Grotesk,sans-serif;font-size:15px;font-weight:600}
+.section-tabs{display:flex;gap:8px;margin-top:16px;margin-bottom:12px}
+.section-tab{background:var(--panel);border:1px solid var(--line);color:var(--text-dim);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer}
+.section-tab.active{color:var(--text);border-color:var(--all);background:var(--panel-2);box-shadow:0 0 0 1px var(--all) inset}
+.section-panel{display:none}.section-panel.active{display:block}
+.breakdown-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.breakdown-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.breakdown-head h4{font-family:Space Grotesk,sans-serif;font-size:15px;font-weight:600}
+.breakdown-controls{display:flex;gap:8px;flex-wrap:wrap}
+.breakdown-controls select,.breakdown-controls input{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:7px 9px;font:11px JetBrains Mono,monospace}
+.breakdown-content{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:24px;align-items:center}
+.pie-wrap{display:flex;justify-content:center;align-items:center}
+.pie-chart{width:260px;height:260px;border-radius:50%;position:relative;box-shadow:inset 0 0 0 1px var(--line)}
+.pie-hole{position:absolute;inset:30%;border-radius:50%;background:var(--panel);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px}
+.pie-hole .big{font-family:Space Grotesk,sans-serif;font-size:24px;font-weight:600}
+.pie-hole .small{font-size:10px;color:var(--text-dim);margin-top:2px}
+.breakdown-legend{display:flex;flex-direction:column;gap:8px}
+.breakdown-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:9px;align-items:center;padding:8px 10px;background:var(--panel-2);border:1px solid var(--line);border-radius:9px;font-size:12px}
+.breakdown-dot{width:9px;height:9px;border-radius:50%}
+.breakdown-hours{font-family:JetBrains Mono,monospace;color:var(--text-dim)}
+.breakdown-pct{font-family:JetBrains Mono,monospace;font-weight:600}
+.breakdown-empty{color:var(--text-dim);font-size:13px}
+
+
+.revenue-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.revenue-stat{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 11px;min-width:0}
+.revenue-stat .rnum{font-family:Space Grotesk,sans-serif;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.revenue-stat .rlbl{font-size:9px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.revenue-chart{height:190px;display:flex;align-items:flex-end;gap:8px;padding-top:18px}
+.rev-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.rev-bar-wrap{height:145px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.rev-bar{width:min(28px,72%);min-height:2px;background:var(--all);border-radius:5px 5px 2px 2px;opacity:.78;position:relative}
+.rev-bar:hover{opacity:1}
+.rev-bar:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);background:#050608;border:1px solid var(--line);padding:5px 7px;border-radius:6px;white-space:nowrap;font:10px JetBrains Mono,monospace;color:var(--text);z-index:10}
+.rev-month{font:9px JetBrains Mono,monospace;color:var(--text-dim)}
+
+
+.checkbox-row input{width:17px;height:17px;accent-color:var(--all)}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.settings-grid .field{margin-bottom:0}
+.settings-grid input{width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px;font:13px JetBrains Mono,monospace}
+
 @media(max-width:768px){
 body{padding:16px 12px calc(30px + env(safe-area-inset-bottom));}
 .wrap{max-width:100%;}
@@ -94,7 +170,11 @@ header>div:first-child{min-width:0;}
 .countdown{grid-column:2/3;grid-row:1/2;}
 .ms-list-card .icon-btn,.ms-rm{grid-row:2/3;}
 }
+@media(max-width:700px){.breakdown-content{grid-template-columns:1fr}.pie-chart{width:220px;height:220px}}
 @media(max-width:430px){
+.revenue-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.revenue-card{padding:14px 12px}.revenue-chart{gap:3px}.rev-month{font-size:8px}.rev-bar{width:min(20px,80%)}
+.pay-grid{grid-template-columns:1fr}.settings-grid{grid-template-columns:1fr}.pay-detail{grid-template-columns:1fr}.pay-head{align-items:flex-start}
 .title{font-size:24px;}
 .subtitle{font-size:12px;line-height:1.45;}
 .stat .num{font-size:20px;}
@@ -128,13 +208,28 @@ header>div:first-child{min-width:0;}
 <div class="stats" id="stats"></div>
 <div class="tabs" id="tabs"></div>
 <div class="grid-card"><div class="heatmap-scroll"><div class="daylabels" id="dayLabels"></div><div class="months-and-grid"><div class="monthlabels" id="monthLabels"></div><div class="cells" id="cells"></div></div></div><div class="legend" id="legend"></div></div>
-<div class="grid-card ms-list-card" style="margin-top:16px;"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;"><h4 style="margin-bottom:0">Important dates</h4><div class="add-cat" id="addMilestoneBtn">+ Add date</div></div><div id="msListContent"></div></div>
+<div class="section-tabs" id="sectionTabs">
+<div class="section-tab active" data-section="dates">Dates</div>
+<div class="section-tab" data-section="pay">Pay</div>
+<div class="section-tab" data-section="breakdown">Breakdown</div>
+</div>
+<div class="section-panel active" id="datesPanel">
+<div class="grid-card ms-list-card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;"><h4 style="margin-bottom:0">Important dates</h4><div class="add-cat" id="addMilestoneBtn">+ Add date</div></div><div id="msListContent"></div></div>
+</div>
+<div class="section-panel" id="payPanel">
+<div class="pay-card" id="payCard"></div>
+<div class="revenue-card" id="revenueCard"></div>
+</div>
+<div class="section-panel" id="breakdownPanel">
+<div class="breakdown-card" id="breakdownCard"></div>
+</div>
 </div>
 
 <div class="overlay" id="dayOverlay"><div class="modal" id="dayModal"></div></div>
 <div class="overlay" id="catOverlay"><div class="modal" id="catModal"></div></div>
 <div class="overlay" id="catEditOverlay"><div class="modal" id="catEditModal"></div></div>
 <div class="overlay" id="milestoneOverlay"><div class="modal" id="milestoneModal"></div></div>
+<div class="overlay" id="paySettingsOverlay"><div class="modal" id="paySettingsModal"></div></div>
 
 <script>
 const DEFAULT_CATS=[
@@ -145,7 +240,7 @@ const DEFAULT_CATS=[
 ];
 const SWATCHES=['#5b8cff','#ff5c7a','#b47cff','#3ddc97','#ffcc66','#ff9f43','#5be0d0','#e08cff','#8cd6ff','#ffab5b'];
 let config={categories:DEFAULT_CATS};
-let entries={},milestones={},currentYear=new Date().getFullYear(),activeTab='all',selectedDate=null;
+let entries={},milestones={},currentYear=new Date().getFullYear(),activeTab='all',selectedDate=null,selectedPayOffset=0,activeSection='dates',breakdownRange='month',breakdownDate=new Date();
 const resolveColor=c=>c.startsWith('var(')?getComputedStyle(document.documentElement).getPropertyValue(c.slice(4,-1)).trim():c;
 const activeCategories=()=>config.categories.filter(c=>!c.archived);
 const allCategories=()=>config.categories;
@@ -160,6 +255,12 @@ normalizeConfig();render();
 function normalizeConfig(){
 config.categories=(config.categories||[]).map(({max,...c})=>({...c,archived:!!c.archived}));
 delete config.goalHours;
+config.pay=config.pay||{};
+if(!Number.isFinite(Number(config.pay.baseWage)))config.pay.baseWage=16.60;
+if(!Number.isFinite(Number(config.pay.bonusRate)))config.pay.bonusRate=0.75;
+config.pay.anchorPayday=config.pay.anchorPayday||'2026-08-06';
+config.pay.anchorPeriodStart=config.pay.anchorPeriodStart||'2026-07-19';
+config.pay.anchorPeriodEnd=config.pay.anchorPeriodEnd||'2026-08-01';
 }
 let toastTimer=null;
 function showToast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#050608;border:1px solid var(--line);color:var(--text);padding:10px 18px;border-radius:10px;font-size:13px;z-index:300;box-shadow:0 6px 24px rgba(0,0,0,.4)';document.body.appendChild(el)}el.textContent=msg;el.style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.opacity=0,3500)}
@@ -231,6 +332,135 @@ if(change===null)return 'New';
 if(change===0)return '0%';
 return `${change>0?'+':''}${change}%`;
 }
+
+function parseLocalDate(k){const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)}
+function addDays(dt,n){const x=new Date(dt);x.setDate(x.getDate()+n);return x}
+function daysBetween(a,b){return Math.round((b-a)/86400000)}
+function money(v){return '$'+Number(v||0).toFixed(2)}
+function getPayPeriodForPayday(payday){
+const anchorPay=parseLocalDate(config.pay.anchorPayday),anchorStart=parseLocalDate(config.pay.anchorPeriodStart);
+const cycles=Math.round(daysBetween(anchorPay,payday)/14);
+const start=addDays(anchorStart,cycles*14),end=addDays(start,13);
+return {start,end,payday};
+}
+function nextPayday(from=new Date()){
+const anchor=parseLocalDate(config.pay.anchorPayday);
+const today=new Date(from.getFullYear(),from.getMonth(),from.getDate());
+const diff=daysBetween(anchor,today);
+const cycles=diff<=0?Math.ceil(diff/14):Math.ceil(diff/14);
+return addDays(anchor,cycles*14);
+}
+function paydayForOffset(offset=0){return addDays(nextPayday(new Date()),offset*14)}
+function workHoursForKey(key){return Number(entries[key]?.work)||0}
+function payForPeriod(start,end){
+let hours=0,bonusHours=0,daysWorked=0;
+for(let d=new Date(start);d<=end;d=addDays(d,1)){
+const k=dateKey(d.getFullYear(),d.getMonth(),d.getDate()),h=workHoursForKey(k);
+if(h>0)daysWorked++;
+hours+=h;
+if(entries[k]?.workBonus)bonusHours+=h;
+}
+const base=hours*Number(config.pay.baseWage||0),bonus=bonusHours*Number(config.pay.bonusRate||0);
+return {hours,bonusHours,regularHours:Math.max(0,hours-bonusHours),daysWorked,base,bonus,gross:base+bonus};
+}
+function pctChange(now,prev){
+if(prev<=0)return now>0?null:0;
+return Math.round((now-prev)/prev*100);
+}
+function payChangeMarkup(change){
+if(change===null)return `<span class="pay-change up">New pay period — no previous pay to compare</span>`;
+if(change===0)return `<span class="pay-change flat">0% vs previous pay period</span>`;
+return `<span class="pay-change ${change>0?'up':'down'}">${change>0?'▲':'▼'} ${Math.abs(change)}% ${change>0?'more':'less'} than previous pay period</span>`;
+}
+
+function metricChangeMarkup(now,prev){
+const change=pctChange(now,prev);
+if(change===null)return `<div class="metric-change up">New vs previous</div>`;
+if(change===0)return `<div class="metric-change flat">0% vs previous</div>`;
+return `<div class="metric-change ${change>0?'up':'down'}">${change>0?'▲':'▼'} ${Math.abs(change)}% vs previous</div>`;
+}
+
+function hourChangeMarkup(now,prev){
+const diff=now-prev;
+if(Math.abs(diff)<0.005)return `<div class="metric-change flat">Same as previous</div>`;
+const v=Math.abs(diff).toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1');
+return `<div class="metric-change ${diff>0?'up':'down'}">${diff>0?'▲':'▼'} ${v}h ${diff>0?'more':'less'}</div>`;
+}
+function dayChangeMarkup(now,prev){
+const diff=now-prev;
+if(diff===0)return `<div class="metric-change flat">Same as previous</div>`;
+return `<div class="metric-change ${diff>0?'up':'down'}">${diff>0?'▲':'▼'} ${Math.abs(diff)} ${Math.abs(diff)===1?'day':'days'} ${diff>0?'more':'less'}</div>`;
+}
+
+function shiftPayPeriod(delta){selectedPayOffset+=delta;renderPay();renderGrid()}
+function resetPayPeriod(){selectedPayOffset=0;renderPay();renderGrid()}
+function renderPay(){
+const card=document.getElementById('payCard');if(!card)return;
+const payday=paydayForOffset(selectedPayOffset),period=getPayPeriodForPayday(payday),p=payForPeriod(period.start,period.end);
+const prevDay=addDays(payday,-14),prevPeriod=getPayPeriodForPayday(prevDay),prev=payForPeriod(prevPeriod.start,prevPeriod.end);
+const nice=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+card.innerHTML=`<div class="pay-head">
+<div><h4>Expected pay</h4><div class="pay-period">Payday ${nice(payday)} · covers ${nice(period.start)} – ${nice(period.end)}</div></div>
+<div class="pay-nav"><button title="Previous pay period" onclick="shiftPayPeriod(-1)">←</button><button title="Current/next pay period" onclick="resetPayPeriod()">●</button><button title="Next pay period" onclick="shiftPayPeriod(1)">→</button><button class="add-cat" style="width:auto;padding:7px 10px" onclick="openPaySettings()">⚙</button></div>
+</div>
+<div class="pay-grid">
+<div class="pay-metric"><div class="pnum">${money(p.gross)}</div><div class="plbl">Expected gross pay</div>${metricChangeMarkup(p.gross,prev.gross)}</div>
+<div class="pay-metric"><div class="pnum">${p.hours.toFixed(2)}h</div><div class="plbl">Total work hours</div>${hourChangeMarkup(p.hours,prev.hours)}</div>
+<div class="pay-metric"><div class="pnum">${p.daysWorked}</div><div class="plbl">Days worked</div>${dayChangeMarkup(p.daysWorked,prev.daysWorked)}</div>
+</div>`;
+}
+
+function monthlyRevenueForYear(year){
+const totals=new Array(12).fill(0);
+const anchor=parseLocalDate(config.pay.anchorPayday);
+for(let cycle=-400;cycle<=400;cycle++){
+const payday=addDays(anchor,cycle*14);
+if(payday.getFullYear()<year-1||payday.getFullYear()>year+1)continue;
+const period=getPayPeriodForPayday(payday),p=payForPeriod(period.start,period.end);
+if(payday.getFullYear()===year)totals[payday.getMonth()]+=p.gross;
+}
+return totals;
+}
+function renderRevenue(){
+const el=document.getElementById('revenueCard');if(!el)return;
+const totals=monthlyRevenueForYear(currentYear),max=Math.max(...totals,1),yearTotal=totals.reduce((a,b)=>a+b,0);
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const paidMonths=totals.filter(v=>v>0),avgMonthly=paidMonths.length?yearTotal/paidMonths.length:0;
+let bestIndex=0;totals.forEach((v,i)=>{if(v>totals[bestIndex])bestIndex=i});
+let paycheckCount=0;
+const anchor=parseLocalDate(config.pay.anchorPayday);
+for(let cycle=-400;cycle<=400;cycle++){
+const payday=addDays(anchor,cycle*14);
+if(payday.getFullYear()===currentYear){const pp=getPayPeriodForPayday(payday),p=payForPeriod(pp.start,pp.end);if(p.gross>0)paycheckCount++}
+}
+el.innerHTML=`<div class="revenue-head"><div><h4>${currentYear} revenue</h4><div class="pay-period">${money(yearTotal)} expected gross pay across paydays in ${currentYear}</div></div></div>
+<div class="revenue-stats">
+<div class="revenue-stat"><div class="rnum">${money(yearTotal)}</div><div class="rlbl">Year revenue</div></div>
+<div class="revenue-stat"><div class="rnum">${money(avgMonthly)}</div><div class="rlbl">Avg active month</div></div>
+<div class="revenue-stat"><div class="rnum">${yearTotal>0?months[bestIndex]:'—'}</div><div class="rlbl">Best month</div></div>
+<div class="revenue-stat"><div class="rnum">${paycheckCount}</div><div class="rlbl">Paychecks</div></div>
+</div>
+<div class="revenue-chart">${totals.map((v,i)=>`<div class="rev-col"><div class="rev-bar-wrap"><div class="rev-bar" style="height:${Math.max(2,v/max*100)}%" data-tip="${months[i]} ${currentYear} · ${money(v)}"></div></div><div class="rev-month">${months[i]}</div></div>`).join('')}</div>`;
+}
+
+function openPaySettings(){
+const m=document.getElementById('paySettingsModal');
+m.innerHTML=`<button class="close-x" onclick="closePaySettings()">✕</button><h3>Pay settings</h3><div class="mdate">These rates are used to estimate gross pay from your logged Work hours.</div>
+<div class="settings-grid">
+<div class="field"><label>Base wage / hour</label><input id="baseWageInput" type="number" min="0" step="0.01" value="${Number(config.pay.baseWage).toFixed(2)}"></div>
+<div class="field"><label>Bonus / hour</label><input id="bonusRateInput" type="number" min="0" step="0.01" value="${Number(config.pay.bonusRate).toFixed(2)}"></div>
+</div>
+<div class="field" style="margin-top:14px"><label>Pay schedule</label><div class="pay-period">Every 2 weeks on Thursday. Anchor payday: Aug 6, 2026. That cheque covers Jul 19 – Aug 1, 2026.</div></div>
+<div class="modal-actions"><button class="btn" onclick="closePaySettings()">Cancel</button><button class="btn primary" onclick="savePaySettings()">Save</button></div>`;
+document.getElementById('paySettingsOverlay').classList.add('show');
+}
+function closePaySettings(){document.getElementById('paySettingsOverlay').classList.remove('show')}
+async function savePaySettings(){
+config.pay.baseWage=Math.max(0,Number(document.getElementById('baseWageInput').value)||0);
+config.pay.bonusRate=Math.max(0,Number(document.getElementById('bonusRateInput').value)||0);
+await saveConfig();closePaySettings();render();
+}
+
 function renderStats(){
 const now=new Date(),todayKey=dateKey(now.getFullYear(),now.getMonth(),now.getDate());
 const prodNow=weekAverage(productivityScore,0),prodPrev=weekAverage(productivityScore,7);
@@ -242,15 +472,117 @@ document.getElementById('stats').innerHTML=[
 {num:changeText(weekChange(recNow,recPrev)),lbl:'Recovery vs last week'}
 ].map(c=>`<div class="stat"><div class="num">${c.num}</div><div class="lbl">${c.lbl}</div></div>`).join('');
 }
+function isPaydayDate(dt){
+const anchor=parseLocalDate(config.pay.anchorPayday);
+const diff=daysBetween(anchor,new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()));
+return diff%14===0;
+}
+function selectedPaydayKey(){
+const p=paydayForOffset(selectedPayOffset);
+return dateKey(p.getFullYear(),p.getMonth(),p.getDate());
+}
+
+function breakdownRangeKeys(){
+if(activeSection!=='breakdown')return null;
+const {start,end}=rangeBounds();
+return {
+start:dateKey(start.getFullYear(),start.getMonth(),start.getDate()),
+end:dateKey(end.getFullYear(),end.getMonth(),end.getDate())
+};
+}
+
 function renderGrid(){
 document.getElementById('dayLabels').innerHTML='<div></div>'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((d,i)=>i%2?`<div>${d}</div>`:'<div></div>').join('');
 const start=new Date(currentYear,0,1),end=new Date(currentYear,11,31),pad=start.getDay(),days=Math.round((end-start)/86400000)+1,weeks=Math.ceil((pad+days)/7),cells=document.getElementById('cells');cells.style.gridTemplateColumns=`repeat(${weeks},13px)`;cells.innerHTML='';
 const color=colorFor(activeTab),todayStr=dateKey(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()),monthStarts=[];
-for(let i=0;i<weeks*7;i++){const cell=document.createElement('div');if(i<pad||i>=pad+days){cell.className='cell empty';cells.appendChild(cell);continue}const dt=new Date(currentYear,0,1+i-pad),key=dateKey(dt.getFullYear(),dt.getMonth(),dt.getDate());if(dt.getDate()===1)monthStarts.push({month:dt.getMonth(),col:Math.floor(i/7)});const lvl=levelFor(activeTab,key);cell.className='cell'+(key===todayStr?' today':'');cell.style.background=lvl?'': 'var(--panel-2)';if(lvl){const opacity=[0,.22,.42,.66,.92][lvl];cell.style.background=hexToRgba(color,opacity);}const e=entries[key];let tip=dt.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});if(e){if(activeTab==='all')tip+=` · ${productivityScore(key)}%`;else if(activeTab==='sleep')tip+=` · Recovery ${Math.round(Number(e.sleep)||0)}`;else tip+=` · ${fmtHM(Number(e[activeTab])||0)}`}if(milestones[key]){tip+=` ★ ${milestones[key]}`;cell.style.outline=`1.5px solid ${resolveColor('var(--all)')}`;cell.style.outlineOffset='1px'}cell.dataset.tip=tip;cell.onclick=()=>openDayModal(key,dt);cells.appendChild(cell)}
+for(let i=0;i<weeks*7;i++){const cell=document.createElement('div');if(i<pad||i>=pad+days){cell.className='cell empty';cells.appendChild(cell);continue}const dt=new Date(currentYear,0,1+i-pad),key=dateKey(dt.getFullYear(),dt.getMonth(),dt.getDate());if(dt.getDate()===1)monthStarts.push({month:dt.getMonth(),col:Math.floor(i/7)});const lvl=levelFor(activeTab,key),payday=activeSection==='pay'&&isPaydayDate(dt),activePayday=payday&&key===selectedPaydayKey(),br=breakdownRangeKeys(),inRange=br&&key>=br.start&&key<=br.end;cell.className='cell'+(key===todayStr?' today':'')+(payday?' payday':'')+(activePayday?' active-payday':'')+(inRange?' range-highlight':'')+(inRange&&key===br.start?' range-start':'')+(inRange&&key===br.end?' range-end':'');cell.style.background=lvl?'': 'var(--panel-2)';if(lvl){const opacity=[0,.22,.42,.66,.92][lvl];cell.style.background=hexToRgba(color,opacity);}const e=entries[key];let tip=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});if(e){if(activeTab==='all')tip+=` · ${productivityScore(key)}%`;else if(activeTab==='sleep')tip+=` · Recovery ${Math.round(Number(e.sleep)||0)}`;else{tip+=` · ${fmtHM(Number(e[activeTab])||0)}`;if(activeTab==='work'&&e.workBonus)tip+=` · +${money(config.pay.bonusRate)}/h`}}if(payday){const pp=getPayPeriodForPayday(dt),pay=payForPeriod(pp.start,pp.end);tip+=` · Payday ${money(pay.gross)}`}if(milestones[key]){tip+=` ★ ${milestones[key]}`;cell.style.outline=`1.5px solid ${resolveColor('var(--all)')}`;cell.style.outlineOffset='1px'}cell.dataset.tip=tip;cell.onclick=()=>openDayModal(key,dt);cells.appendChild(cell)}
 const labels=document.getElementById('monthLabels');labels.style.gridTemplateColumns=`repeat(${weeks},13px)`;const names=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],slots=new Array(weeks).fill('');monthStarts.forEach(m=>slots[m.col]=names[m.month]);labels.innerHTML=slots.map(s=>`<div>${s}</div>`).join('');
 const legend=document.getElementById('legend');let h='Less ';for(let l=0;l<=4;l++){const opacity=[0,.22,.42,.66,.92][l];h+=`<div class="cell" style="background:${l?hexToRgba(color,opacity):'var(--panel-2)'}"></div>`;}legend.innerHTML=h+' More';
 }
-function render(){document.getElementById('yearNum').textContent=currentYear;renderTabs();renderStats();renderGrid();renderMilestoneList()}
+
+
+function startOfWeek(d){
+const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-x.getDay());return x;
+}
+function endOfWeek(d){return addDays(startOfWeek(d),6)}
+function rangeBounds(){
+const d=new Date(breakdownDate);
+if(breakdownRange==='week')return {start:startOfWeek(d),end:endOfWeek(d),label:`${startOfWeek(d).toLocaleDateString('en-US',{month:'short',day:'numeric'})} – ${endOfWeek(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}`};
+if(breakdownRange==='year')return {start:new Date(d.getFullYear(),0,1),end:new Date(d.getFullYear(),11,31),label:String(d.getFullYear())};
+return {start:new Date(d.getFullYear(),d.getMonth(),1),end:new Date(d.getFullYear(),d.getMonth()+1,0),label:d.toLocaleDateString('en-US',{month:'long',year:'numeric'})};
+}
+function breakdownData(){
+const {start,end}=rangeBounds();
+const sums={};activeCategories().forEach(c=>sums[c.id]=0);
+let productive=0;
+for(let d=new Date(start);d<=end;d=addDays(d,1)){
+const k=dateKey(d.getFullYear(),d.getMonth(),d.getDate());
+activeCategories().forEach(c=>{const h=Number(entries[k]?.[c.id])||0;sums[c.id]+=h;productive+=h});
+}
+const days=Math.round((end-start)/86400000)+1;
+const totalAvailable=days*13;
+const cappedProductive=Math.min(productive,totalAvailable);
+const other=Math.max(0,totalAvailable-cappedProductive);
+let rows=activeCategories().map(c=>({id:c.id,name:c.name,color:resolveColor(c.color),hours:sums[c.id]})).filter(x=>x.hours>0);
+if(productive>totalAvailable&&productive>0){const scale=totalAvailable/productive;rows=rows.map(r=>({...r,hours:r.hours*scale}))}
+if(other>0)rows.push({id:'other',name:'Other',color:'#666a73',hours:other});
+return {rows,productive:cappedProductive,totalAvailable};
+}
+function setBreakdownRange(v){
+breakdownRange=v;
+const now=new Date();
+if(v==='year')breakdownDate=new Date(breakdownDate.getFullYear(),0,1);
+else if(v==='month')breakdownDate=new Date(breakdownDate.getFullYear(),breakdownDate.getMonth(),1);
+else breakdownDate=now;
+renderBreakdown();renderGrid();
+}
+function shiftBreakdown(delta){
+if(breakdownRange==='year')breakdownDate=new Date(breakdownDate.getFullYear()+delta,0,1);
+else if(breakdownRange==='month')breakdownDate=new Date(breakdownDate.getFullYear(),breakdownDate.getMonth()+delta,1);
+else breakdownDate=addDays(breakdownDate,delta*7);
+renderBreakdown();renderGrid();
+}
+function renderBreakdown(){
+const el=document.getElementById('breakdownCard');if(!el)return;
+const {rows,productive,totalAvailable}=breakdownData(),bounds=rangeBounds();
+const prodPct=totalAvailable?productive/totalAvailable*100:0;
+let angle=0,parts=[];
+rows.forEach(r=>{const pct=totalAvailable?r.hours/totalAvailable*100:0;const next=angle+pct*3.6;parts.push(`${r.color} ${angle}deg ${next}deg`);angle=next});
+const gradient=parts.length?`conic-gradient(${parts.join(',')})`:'var(--panel-2)';
+el.innerHTML=`<div class="breakdown-head"><div><h4>Category breakdown</h4><div class="pay-period">${bounds.label}</div></div>
+<div class="breakdown-controls">
+<button class="year-nav button" style="width:30px;height:30px;background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:8px;cursor:pointer" onclick="shiftBreakdown(-1)">←</button>
+<select onchange="setBreakdownRange(this.value)">
+<option value="week" ${breakdownRange==='week'?'selected':''}>Week</option>
+<option value="month" ${breakdownRange==='month'?'selected':''}>Month</option>
+<option value="year" ${breakdownRange==='year'?'selected':''}>Year</option>
+</select>
+<button class="year-nav button" style="width:30px;height:30px;background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:8px;cursor:pointer" onclick="shiftBreakdown(1)">→</button>
+</div></div>
+<div class="breakdown-content">
+<div class="pie-wrap"><div class="pie-chart" style="background:${gradient}"><div class="pie-hole"><div><div class="big">${Math.round(prodPct)}%</div><div class="small">productive · 13h/day basis</div></div></div></div></div>
+<div class="breakdown-legend">${rows.length?rows.map(r=>{const pct=totalAvailable?r.hours/totalAvailable*100:0;return `<div class="breakdown-row"><span class="breakdown-dot" style="background:${r.color}"></span><span>${r.name}</span><span class="breakdown-hours">${r.hours.toFixed(1)}h</span><span class="breakdown-pct">${pct.toFixed(1)}%</span></div>`}).join(''):'<div class="breakdown-empty">No data in this period.</div>'}</div>
+</div>`;
+}
+
+function setSection(section){
+activeSection=section;
+document.querySelectorAll('.section-tab').forEach(t=>t.classList.toggle('active',t.dataset.section===section));
+document.getElementById('datesPanel').classList.toggle('active',section==='dates');
+document.getElementById('payPanel').classList.toggle('active',section==='pay');
+document.getElementById('breakdownPanel').classList.toggle('active',section==='breakdown');
+if(section==='pay' && config.categories.some(c=>c.id==='work'&&!c.archived))activeTab='work';
+if(section==='dates' && activeTab==='work')activeTab='all';
+renderTabs();
+renderGrid();
+if(section==='pay'){renderPay();renderRevenue();}
+if(section==='breakdown'){renderBreakdown();}
+}
+function initSectionTabs(){
+document.querySelectorAll('.section-tab').forEach(t=>t.onclick=()=>setSection(t.dataset.section));
+}
+
+function render(){document.getElementById('yearNum').textContent=currentYear;renderTabs();renderStats();renderGrid();renderMilestoneList();initSectionTabs();setSection(activeSection)}
 prevYear.onclick=()=>{currentYear--;render()};nextYear.onclick=()=>{currentYear++;render()};
 
 let entryDraft={};
@@ -264,7 +596,8 @@ function updateHM(catId){
 function openDayModal(key,dt){
 selectedDate=key;const e=entries[key]||{},modal=document.getElementById('dayModal'),dateStr=dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
 entryDraft={...e};
-let fields=activeCategories().map(c=>{const val=Number(e[c.id])||0,col=resolveColor(c.color),hh=Math.floor(val),mm=Math.round((val-hh)*60);return `<div class="field"><label><span class="catname"><span class="dot" style="background:${col}"></span>${c.name}</span></label><div class="hm-row"><input class="hour-input" type="number" min="0" max="24" step="1" value="${hh}" id="hh-${c.id}" oninput="updateHM('${c.id}')"><span class="hm-unit">h</span><input class="hour-input" type="number" min="0" max="59" step="1" value="${mm}" id="mm-${c.id}" oninput="updateHM('${c.id}')"><span class="hm-unit">m</span></div></div>`}).join('');
+let fields=activeCategories().map(c=>{const val=Number(e[c.id])||0,col=resolveColor(c.color),hh=Math.floor(val),mm=Math.round((val-hh)*60),premium=c.id==='work'?`<span class="premium-inline"><input id="workBonusCheck" type="checkbox" ${e.workBonus?'checked':''} onchange="entryDraft.workBonus=this.checked"><label for="workBonusCheck">Premium</label></span>`:'';return `<div class="field"><label><span class="catname"><span class="dot" style="background:${col}"></span>${c.name}</span>${premium}</label><div class="hm-row"><input class="hour-input" type="number" min="0" max="24" step="1" value="${hh}" id="hh-${c.id}" oninput="updateHM('${c.id}')"><span class="hm-unit">h</span><input class="hour-input" type="number" min="0" max="59" step="1" value="${mm}" id="mm-${c.id}" oninput="updateHM('${c.id}')"><span class="hm-unit">m</span></div></div>`}).join('');
+
 fields+=`<div class="field"><label><span class="catname"><span class="dot" style="background:${resolveColor('var(--sleep)')}"></span>Recovery / sleep score</span><span class="valtext"><input class="hour-input" type="number" min="0" max="100" step="1" value="${Number(e.sleep)||0}" oninput="entryDraft.sleep=Math.max(0,Math.min(100,parseFloat(this.value)||0))"></span></label></div>`;
 modal.innerHTML=`<button class="close-x" onclick="closeDayModal()">✕</button><h3>Log this day</h3><div class="mdate">${dateStr}</div>${fields}<div class="modal-actions"><button class="btn" onclick="closeDayModal()">Cancel</button><button class="btn primary" onclick="saveDay()">Save</button></div>`;
 document.getElementById('dayOverlay').classList.add('show');
