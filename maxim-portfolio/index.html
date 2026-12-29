@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxim Kisselev · Firmware &amp; Embedded Systems</title>
+<meta name="theme-color" content="#0e0e0d">
+<meta name="description" content="Maxim Kisselev writes bare-metal firmware for STM32 and ESP32. His freezer monitor ColdTrace has run in a restaurant in Elora, Ontario since October 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+
+<header class="bar">
+  <a class="path" href="#">~/maxim<span class="cur">_</span></a>
+  <nav class="links">
+    <a href="#tree">./work</a>
+    <a href="#about">./about</a>
+    <a href="resume.pdf">resume.pdf</a>
+    <a class="dark" href="#contact">Email me</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div class="who">
+      <div>
+        <p class="name">Maxim Kisselev</p>
+        <p class="meta">Grade 12 · Fergus, Ontario · applying to Computer Engineering</p>
+      </div>
+    </div>
+    <h1>I write firmware that <em>keeps working</em> after I leave the room.</h1>
+    <p class="lede">Bare-metal C on STM32 and ESP32. My freezer monitor, ColdTrace, has been running in a restaurant kitchen since October 2026.</p>
+    <div class="row">
+      <a class="btn dark" href="#contact">Get in touch</a>
+      <a class="btn" href="#intro">Watch the intro</a>
+      <span class="open"><i></i>Open to summer 2027 embedded work</span>
+    </div>
+  </div>
+</section>
+
+<section id="intro" class="wrap">
+  <div class="frame">
+    <!-- PLACEHOLDER: your intro video (about 60 seconds). For now this shows a still of you. Swap the <img> and <div class="poster"> for
+         <video controls playsinline preload="metadata" poster="images/intro-poster.jpg" src="images/intro.mp4"></video>
+         or a YouTube iframe:
+         <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID?rel=0" title="Maxim intro" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe> -->
+    <img class="still" src="images/intro-poster.jpg" alt="Maxim introducing himself">
+    <div class="poster on-img"><span class="play" aria-hidden="true"></span><span class="mono">intro · about 60 s · coming soon</span></div>
+  </div>
+</section>
+
+<section id="tree" class="wrap split">
+  <div>
+    <p class="label">~/maxim/projects</p>
+    <h2>Things I've <em>built</em>.</h2>
+    <p class="muted">Hardware that someone else relies on. Pick a folder.</p>
+  </div>
+  <pre class="tree" aria-label="Project list"><span class="dim">.</span>
+<span class="dim">├──</span> <a href="#coldtrace">coldtrace/</a>          <span class="tag hot">running since Oct 2026</span>
+<span class="dim">├──</span> <a href="#more">rocket-flight-computer/</a> <span class="tag">in progress</span>
+<span class="dim">├──</span> <a href="#more">smarttap/</a>           <span class="tag">2024–25</span>
+<span class="dim">└──</span> <a href="resume.pdf">resume.pdf</a></pre>
+</section>
+
+<section id="coldtrace" class="wrap">
+  <p class="label">01 · coldtrace/</p>
+  <div class="split feature">
+    <div>
+      <h2>ColdTrace, a freezer monitor <em>with no vendor code</em>.</h2>
+      <p class="muted">If a restaurant's freezer dies overnight, they can lose thousands of dollars of food. ColdTrace sounds the alarm first.</p>
+      <dl class="specs">
+        <div><dt>mcu</dt><dd>STM32F446, bare-metal C</dd></div>
+        <div><dt>drivers</dt><dd>clock, display, SD, probe, WiFi, all from the reference manual</dd></div>
+        <div><dt>alarms</dt><dd>high temperature, door left open</dd></div>
+        <div><dt>logs</dt><dd>hourly to SD, live to a web dashboard</dd></div>
+        <div><dt>status</dt><dd class="hot">in a kitchen in Elora since Oct 2026</dd></div>
+      </dl>
+      <a class="more" href="https://github.com/M4K1S/coldtrace">Read the code →</a>
+    </div>
+    <div class="frame tall">
+      <video controls playsinline preload="metadata" poster="images/coldtrace-door-poster.jpg" src="images/coldtrace-door.mp4" aria-label="ColdTrace on the restaurant freezer, catching the door opening"></video>
+    </div>
+  </div>
+  <div class="bugs">
+    <p><span class="mono dim">bug 01</span> The WiFi module kept browning out from current spikes. <em>Fixed with its own supply and a capacitor.</em></p>
+    <p><span class="mono dim">bug 02</span> Every door opening read as a warm freezer. <em>Fixed by putting the probe in glycerin.</em></p>
+  </div>
+</section>
+
+<section id="more" class="more-work">
+  <div class="wrap head">
+    <div>
+      <p class="label">02 · everything else</p>
+      <h2>More <em>work</em>.</h2>
+    </div>
+    <div class="arrows">
+      <button type="button" id="prev" aria-label="Previous project">←</button>
+      <button type="button" id="next" aria-label="Next project">→</button>
+    </div>
+  </div>
+  <div class="rail" id="rail">
+    <article class="card">
+      <div class="shot"><img src="images/coldtrace-installed.jpg" alt="ColdTrace mounted on a commercial kitchen freezer" loading="lazy"></div>
+      <h3>ColdTrace, installed</h3>
+      <p>On a commercial kitchen freezer.</p>
+    </article>
+    <article class="card">
+      <div class="shot"><video controls playsinline preload="none" poster="images/coldtrace-alarm-poster.jpg" src="images/coldtrace-alarm.mp4" aria-label="ColdTrace temperature alarm and mute button on the bench"></video></div>
+      <h3>Alarm and mute</h3>
+      <p>Bench test of the temperature alarm.</p>
+    </article>
+    <article class="card">
+      <div class="shot"><img src="images/coldtrace-inside.jpg" alt="Inside the ColdTrace case" loading="lazy"></div>
+      <h3>Inside the case</h3>
+      <p>STM32, WiFi module, SD card and battery.</p>
+    </article>
+    <article class="card">
+      <div class="shot"><img src="images/coldtrace-perfboard.jpg" alt="ColdTrace perfboard" loading="lazy"></div>
+      <h3>The perfboard</h3>
+      <p>Hand-wired before it went in the case.</p>
+    </article>
+    <!-- Rocket card uses a block diagram until there are board photos -->
+    <article class="card">
+      <div class="shot"><img src="images/rocket-diagram.svg" alt="Block diagram of the rocket flight computer: STM32 with IMU, barometer and data logging"></div>
+      <h3>Rocket flight computer <span class="pill">In progress</span></h3>
+      <p>The flight computer for a rocket I'm building with a friend.</p>
+    </article>
+    <article class="card">
+      <div class="shot"><img src="images/smarttap-system.jpg" alt="SmartTap set up with its NFC reader and tap" loading="lazy"></div>
+      <h3>SmartTap</h3>
+      <p>NFC drink dispenser with per-user limits for a Fiverr client. ESP32 and FreeRTOS.</p>
+    </article>
+    <article class="card">
+      <div class="shot"><video controls playsinline preload="none" poster="images/smarttap-nfc-poster.jpg" src="images/smarttap-nfc.mp4" aria-label="SmartTap reading an NFC tag and showing the drinks left"></video></div>
+      <h3>SmartTap, tap in</h3>
+      <p>Scan a tag, see your drinks left, pour.</p>
+    </article>
+    <article class="card">
+      <div class="shot"><img src="images/smarttap-wiring.jpg" alt="SmartTap control box wiring with the ESP32 and relays" loading="lazy"></div>
+      <h3>SmartTap wiring</h3>
+      <p>ESP32, relays and terminal blocks in the control box.</p>
+    </article>
+  </div>
+</section>
+
+<section id="about" class="wrap split">
+  <div>
+    <p class="label">03 · about</p>
+    <h2>Robotics, then Arduino, then <em>registers</em>.</h2>
+    <p class="muted">VEX Robotics got me started. I moved to Arduino, then ESP32, then 8 paying Fiverr clients with a 5-star rating. Now I write STM32 drivers straight from the reference manual. Off the bench I captain my wrestling team and coach kids.</p>
+  </div>
+  <pre class="tree ls" aria-label="Skills"><span class="dim">$</span> ls ~/toolbox
+c (bare-metal)  c++        python
+stm32           esp32      freertos
+uart  i2c  spi  interrupts timers
+git             linux      soldering</pre>
+</section>
+
+<section id="contact" class="wrap contact">
+  <p class="label">04 · contact</p>
+  <h2>Have a bench I can <em>sit at</em> this summer?</h2>
+  <p class="muted">Summer work, a project I can help with, or a day I could shadow.</p>
+  <div class="row">
+    <a class="btn dark" href="mailto:maximkisselev2009@gmail.com">maximkisselev2009@gmail.com</a>
+    <a class="btn" href="https://github.com/M4K1S">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/maximkisselev">LinkedIn</a>
+  </div>
+</section>
+
+<footer class="wrap foot mono"><span>© 2026 Maxim Kisselev</span></footer>
+
+<script>
+{
+  const rail = document.getElementById('rail');
+  const step = () => (rail.querySelector('.card')?.offsetWidth || 300) + 20;
+  document.getElementById('prev').addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+  document.getElementById('next').addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+
+  const cv = document.getElementById('dots');
+  const ctx = cv.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w = 0, h = 0, t = 0, mx = -999, my = -999;
+  const gap = 24;
+  const size = () => {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    w = cv.clientWidth; h = cv.clientHeight;
+    cv.width = w * d; cv.height = h * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  };
+  const draw = () => {
+    if (!w) return;
+    ctx.clearRect(0, 0, w, h);
+    for (let y = gap / 2; y < h; y += gap) {
+      for (let x = gap / 2; x < w; x += gap) {
+        const fade = Math.min(1, x / (w * 0.55));
+        const wave = Math.sin(x * 0.012 + t) * Math.cos(y * 0.018 - t * 0.7);
+        const dx = x - mx, dy = y - my;
+        const near = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 140);
+        const r = (0.6 + (wave + 1) * 0.9 + near * 3) * fade;
+        if (r < 0.3) continue;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = near > 0.05 ? 'rgba(232, 74, 39,' + (0.35 + near * 0.6) + ')' : 'rgba(241, 239, 233,' + (0.07 + (wave + 1) * 0.08) * fade + ')';
+        ctx.fill();
+      }
+    }
+  };
+  const ro = new ResizeObserver(() => { size(); draw(); });
+  ro.observe(cv);
+  cv.parentElement.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; if (still) draw(); });
+  cv.parentElement.addEventListener('pointerleave', () => { mx = my = -999; if (still) draw(); });
+  const loop = () => { t += 0.01; draw(); requestAnimationFrame(loop); };
+  size(); still ? draw() : loop();
+}
+</script>
+</body>
+</html>
